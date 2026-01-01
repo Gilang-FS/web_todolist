@@ -1,0 +1,373 @@
+/* ===============================
+   ROOT & GLOBAL
+================================ */
+:root {
+  --primary: rgba(5, 160, 180, 0.85);
+  --bg: #010101;
+}
+
+* {
+  font-family: "Poppins", sans-serif;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  outline: none;
+  border: none;
+  text-decoration: none;
+}
+
+body {
+  background-image: url("../IMG/images.png");
+  background-size: cover;
+  background-position: 0px -250px;
+  background-repeat: no-repeat;
+  color: #fff;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+  padding: 50px 0 0 0;
+}
+/* ===============================
+   NAVBAR
+================================ */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  background-color: rgb(5, 160, 180);
+  border-bottom: 1px solid #5e4730;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 9999;
+}
+
+.navbar .navbar-logo {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #fff;
+  font-style: italic;
+  margin: 0 2rem;
+}
+
+.navbar .navbar-logo span {
+  color: #1c1014;
+}
+
+.navbar .navbar-nav a {
+  color: #fff;
+  display: inline-block;
+  font-size: 1.1rem;
+  margin: 0 1rem;
+}
+
+.navbar .navbar-nav a:hover {
+  color: black;
+}
+
+.navbar .navbar-nav a::after {
+  content: "";
+  display: block;
+  padding-bottom: 0.5rem;
+  border-bottom: 0.1rem solid black;
+  transform: scaleX(0);
+  transition: 0.2s linear;
+}
+
+.navbar .navbar-nav a:hover::after {
+  transform: scaleX(0.5);
+}
+
+.navbar .navbar-extra a {
+  color: #fff;
+  margin: 0 0.5rem;
+}
+
+#hamburger-menu {
+  display: none;
+}
+
+/* ===============================
+   CONTENT (HOME)
+================================ */
+.view-content {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 8rem 0rem 10rem;
+}
+.view-content .title {
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: #302e2e;
+  font-style: italic;
+  padding: 0rem 10rem 1rem 7rem;
+}
+
+.view-content .sub-title h3 {
+  color: #302e2e;
+  font-weight: 400;
+  line-height: 1.6;
+  margin-left: 7rem;
+}
+
+.login-container {
+  display: flex;
+  gap: 2rem;
+  margin-top: 3rem;
+  margin-left: 7rem;
+}
+
+.login-container button {
+  display: inline-block;
+  padding: 0.8rem 2rem;
+  background-color: var(--primary);
+  color: #fff;
+  font-weight: 600;
+  border-radius: 10px;
+  transition: 0.3s ease;
+}
+
+.login-container button:hover {
+  background-color: #0880d0;
+  transform: translateY(-2px);
+}
+
+/* ===============================
+   RESPONSIVE
+================================ */
+
+/* Laptop */
+@media (max-width: 1366px) {
+  html {
+    font-size: 75%;
+  }
+
+  body {
+    background-position: center;
+    background-size: cover;
+  }
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+  html {
+    font-size: 62.5%;
+  }
+
+  #hamburger-menu {
+    display: inline-block;
+  }
+
+  .navbar {
+    padding: 1rem 2rem;
+  }
+
+  .navbar .navbar-nav {
+    position: absolute;
+    top: 100%;
+    right: -100%;
+    background-color: #fff;
+    width: 40%;
+    height: 100vh;
+    transition: 0.3s ease;
+    text-align: center;
+  }
+
+  .navbar .navbar-nav.active {
+    right: 0;
+  }
+
+  .navbar .navbar-nav a {
+    color: var(--bg);
+    display: block;
+    margin: 2rem 0;
+    font-size: 1.6rem;
+  }
+
+  .view-content .title {
+    padding: 1rem 5rem 1rem 5rem;
+    font-size: 1.4rem;
+    text-align: center;
+  }
+
+  .view-content .sub-title h3 {
+    margin-left: 0;
+    padding: 0 2rem;
+    text-align: center;
+  }
+
+  .login-container {
+    margin: 2rem auto;
+    justify-content: center;
+  }
+}
+
+/* Mobile */
+@media (max-width: 450px) {
+  html {
+    font-size: 55%;
+  }
+
+  .navbar {
+    padding: 1rem;
+  }
+
+  .view-content {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .view-content .title {
+    padding: 1rem 2rem 1rem 2rem;
+    text-align: center;
+    font-size: 1.3rem;
+  }
+
+  .view-content .sub-title h3 {
+    text-align: center;
+    padding: 0 1rem;
+    font-size: 1.1rem;
+  }
+
+  .login-container {
+    flex-direction: column;
+    align-items: center;
+    gap: 1.2rem;
+    margin: 3rem 0;
+  }
+
+  .login-container a {
+    width: 70%;
+    text-align: center;
+    font-size: 1.2rem;
+  }
+}
+
+/* ===============================
+   POPUP AUTH
+================================ */
+.popup-container {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  justify-content: center;
+  align-items: center;
+  z-index: 10000;
+}
+
+.popup {
+  background: #fff;
+  color: #333;
+  padding: 3rem 4rem;
+  border-radius: 20px;
+  width: 500px;
+  max-width: 90%;
+  text-align: center;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+  animation: popupIn 0.3s ease;
+  position: relative;
+}
+
+@keyframes popupIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.popup h2 {
+  color: #059fb4;
+  margin-bottom: 1rem;
+}
+
+.popup input {
+  width: 100%;
+  padding: 0.8rem;
+  margin: 0.5rem 0;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+
+.popup button {
+  background-color: #059fb4;
+  color: white;
+  padding: 0.8rem;
+  width: 100%;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 1rem;
+  font-weight: 600;
+}
+
+.popup button:hover {
+  background-color: #047d8f;
+}
+
+.popup .close {
+  position: absolute;
+  top: 10px;
+  right: 18px;
+  font-size: 25px;
+  cursor: pointer;
+  color: #333;
+  transition: 0.3s;
+}
+
+.popup .close:hover {
+  color: #059fb4;
+}
+
+/* ===============================
+   FOOTER
+================================ */
+.footer-container {
+  background: rgb(5, 160, 180);
+  padding: 1.8rem;
+}
+
+.footer-logo {
+  padding-left: 70px;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #fff;
+  font-style: italic;
+  text-align: left;
+}
+
+.footer-logo span {
+  color: #010101;
+}
+
+.footer-container h3 {
+  color: #332727;
+  font-weight: 400;
+  line-height: 1.6;
+  margin: 0px 0 20px 40px;
+  padding: 2rem;
+  font-size: 1.2rem;
+}
+
+.footer-container h4 {
+  color: #302e2e;
+  font-weight: 400;
+  line-height: 1.6;
+  margin: 1rem 2rem;
+  padding: 2rem;
+  font-size: 1rem;
+  padding-bottom: 0px;
+}
